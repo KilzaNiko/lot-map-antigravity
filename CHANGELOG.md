@@ -1,6 +1,19 @@
 # Changelog
 
-What changed in each version of lot-map, newest first. To get a new version, see [Updating](README.md#updating).
+What changed in each version of `lot-map` (Antigravity fork of `alexeyw/lot-map`), newest first.
+
+## 1.0.0 (2026-12-07) — Antigravity Fork
+
+Full adaptation of `lot-map` as a native **Google Antigravity** plugin (`plugin.json`, sidecar Web UI, skill, rules, and lightweight `SessionStart`/`Stop` hooks):
+
+- **Native Antigravity Sidecar (`sidecars/lot-map`)**: Serves the live 10-station radial SVG + SMIL map, active-now bar, expandable feed rows, and in-pane Settings drawer inside Antigravity's auxiliary side pane (`SIDECAR_UI_ENTRYPOINT_AUX_PANE`), synced automatically to Antigravity's light/dark theme tokens.
+- **Single-Agent, Subagents, Workflows, Swarm & Orchestrator Support**:
+  - Automatic mode detection (`Auto`) + manual scope switching (`Auto` / `Single` / `Orchestrator`).
+  - Recursive subagent & `run_workflow` tree tracking (`invoke_subagent`, `ConversationService/ListConversations`).
+  - Native `/swarm` roster & `board.jsonl` metadata detection (from either the coordinator or any worker).
+  - Project-wide **Orchestrator** aggregation with an interactive Roster Strip (`All`, per-agent focus filter, and `↗` direct chat jump via `sidecar.ui.toggleConversation`).
+- **Antigravity Tool & Model Classification**: Maps every native Antigravity tool (`read_file`, `edit_file`, `run_command`, `search_web`, `read_url_content`, `call_mcp_tool`, `browser_*`, `invoke_subagent`, `run_workflow`, `swarm`, `search_marketplace`, `update_focus`, `enter_plan_mode`, etc.), skill `SKILL.md` reads, Gemini/Claude short model names, and PowerShell/POSIX commands without leaking content.
+- **Zero-Latency Privacy-Safe Hooks (`hooks.json` + `scripts/hook.mjs`)**: Observes `SessionStart` and `Stop` only, records 16-hex hashed workspace folder IDs (`folderHash`) for cross-session model switch detection, and always outputs `{}`.
 
 ## 0.15.3 (2026-12-06)
 

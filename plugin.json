@@ -1,0 +1,21 @@
+{
+  "name": "lot-map",
+  "displayName": "Lot Map",
+  "version": "1.0.0",
+  "description": "Live radial activity map beside the chat for Antigravity: tracks single-agent, subagents, workflows, swarms, and Orchestrator sessions locally with zero content leakage.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Open the Lot Map live activity pane",
+    "Show multi-agent and Orchestrator activity in Lot Map",
+    "Configure Lot Map language, theme, or station routing"
+  ],
+  "author": {
+    "name": "KilzaNiko (Antigravity fork of alekseyw/lot-map)",
+    "url": "https://github.com/KilzaNiko/lot-map-antigravity"
+  },
+  "homepage": "https://github.com/KilzaNiko/lot-map-antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KilzaNiko/lot-map-antigravity"
+  }
+}

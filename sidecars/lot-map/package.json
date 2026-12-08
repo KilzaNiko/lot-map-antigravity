@@ -1,0 +1,7 @@
+{
+  "name": "lot-map-sidecar",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Lot Map sidecar server for Antigravity"
+}

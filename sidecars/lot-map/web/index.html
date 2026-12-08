@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lot Map</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="header-left">
+        <span id="live-dot" class="live-dot" title="Live" aria-hidden="true"></span>
+        <span id="mode-badge" class="badge">Single</span>
+        <span id="swarm-title" class="swarm-title hidden"></span>
+      </div>
+      <div class="header-right">
+        <div class="segmented" role="group" aria-label="Scope">
+          <button type="button" class="seg-btn active" data-scope="auto" id="scope-auto">Auto</button>
+          <button type="button" class="seg-btn" data-scope="single" id="scope-single">Single</button>
+          <button type="button" class="seg-btn" data-scope="orchestrator" id="scope-orchestrator">Orchestrator</button>
+        </div>
+        <button type="button" class="icon-btn active" id="toggle-detail" title="2nd level orbital ring" aria-label="Toggle 2nd level orbital ring">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><circle cx="8" cy="8" r="6.2" stroke-dasharray="2 2"/><circle cx="13.5" cy="5.5" r="1.3" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="toggle-map" title="Hide map" aria-label="Hide map">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.8"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="toggle-settings" title="Settings" aria-label="Settings" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="settings-panel" class="settings hidden" aria-label="Lot Map Settings">
+      <div class="zoom-row">
+        <div class="zoom-head">
+          <span>Zoom</span>
+          <span id="opt-zoom-val" class="zoom-val">100%</span>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="zoom-dec" title="Zoom out 10%" aria-label="Zoom out">−</button>
+          <input id="opt-zoom" class="zoom-slider" type="range" min="50" max="200" step="5" value="100" aria-label="Zoom percentage">
+          <button type="button" class="zoom-btn" id="zoom-inc" title="Zoom in 10%" aria-label="Zoom in">+</button>
+          <button type="button" class="zoom-btn zoom-reset" id="zoom-reset" title="Reset zoom to 100%">100%</button>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <label class="field wide view-setting">
+          <span id="view-setting-label">View</span>
+          <select id="opt-viewMode">
+            <option value="radial">Radial (classic)</option>
+            <option value="radial-panel">Radial + side panel</option>
+            <option value="branch">Branch map</option>
+            <option value="grid">Category grid</option>
+            <option value="table">Expandable table</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Language</span>
+          <select id="opt-language">
+            <option value="en">English (en)</option>
+            <option value="es">Español (es)</option>
+            <option value="ru">Русский (ru)</option>
+            <option value="fr">Français (fr)</option>
+            <option value="de">Deutsch (de)</option>
+            <option value="it">Italiano (it)</option>
+            <option value="pt">Português (pt)</option>
+            <option value="pt-BR">Português BR (pt-BR)</option>
+            <option value="vi">Tiếng Việt (vi)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Core label</span>
+          <input id="opt-coreName" type="text" maxlength="10" placeholder="AGY">
+        </label>
+        <label class="field">
+          <span>Theme</span>
+          <select id="opt-theme">
+            <option value="auto">Auto</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Layout</span>
+          <select id="opt-layout">
+            <option value="you-top">You at top</option>
+            <option value="you-bottom">You at bottom</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Motion</span>
+          <select id="opt-motion">
+            <option value="full">Full</option>
+            <option value="reduced">Reduced</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Rows</span>
+          <select id="opt-logRows">
+            <option value="16">16</option>
+            <option value="32">32</option>
+            <option value="fill">Fill</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Text size</span>
+          <select id="opt-textSize">
+            <option value="caption">Caption</option>
+            <option value="footnote">Footnote</option>
+            <option value="body">Body</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Background</span>
+          <select id="opt-background">
+            <option value="solid">Solid</option>
+            <option value="transparent">Transparent</option>
+          </select>
+        </label>
+      </div>
+      <div class="settings-checks">
+        <label class="check"><input type="checkbox" id="opt-detailRing"><span>2nd level (sub-targets)</span></label>
+        <label class="check"><input type="checkbox" id="opt-contextCost"><span>Context cost (+tokens)</span></label>
+        <label class="check"><input type="checkbox" id="opt-subagentNames"><span>Name agents in rows</span></label>
+        <label class="check"><input type="checkbox" id="opt-hookRecords"><span>Hook memory records [#id]</span></label>
+      </div>
+      <div class="settings-advanced">
+        <label class="field wide">
+          <span>Memory servers (comma-separated)</span>
+          <input id="opt-memoryServers" type="text" placeholder="memory">
+        </label>
+        <label class="field wide">
+          <span>Memory paths (comma-separated)</span>
+          <input id="opt-memoryPaths" type="text" placeholder=".gemini/memory, docs/notes">
+        </label>
+        <label class="field wide">
+          <span>Server stations (server=station)</span>
+          <input id="opt-serverStations" type="text" placeholder="github=web, postgres=files">
+        </label>
+        <label class="field wide">
+          <span>Command stations (cmd=station)</span>
+          <input id="opt-commandStations" type="text" placeholder="pytest=files, docker=shell">
+        </label>
+        <label class="field wide">
+          <span>Custom colors (name=#rrggbb)</span>
+          <input id="opt-colors" type="text" placeholder="accent=#7fb4ff, active=#b8d6ff">
+        </label>
+      </div>
+    </section>
+
+    <main class="main">
+      <div id="empty-state" class="empty hidden">
+        <p id="empty-text">Waiting for an active conversation…</p>
+      </div>
+
+      <div id="drill-bar" class="drill-bar hidden">
+        <button type="button" class="drill-back" id="drill-back">← Back to map</button>
+        <span id="drill-station" class="drill-station"></span>
+      </div>
+
+      <div id="map-wrap" class="map-wrap"></div>
+
+      <div id="activity-strip" class="activity-strip">
+        <div id="roster" class="roster hidden" role="list" aria-label="Agents"></div>
+        <div id="now-bar" class="now-bar">
+          <span id="now-what" class="now-what">Nothing is running.</span>
+          <span id="now-meter" class="now-meter"></span>
+        </div>
+      </div>
+
+      <div id="feed" class="feed" data-size="footnote" role="list" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="/views.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
